@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><title>Authorization</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem}h1{font-size:1.5rem}code,pre{background:rgba(127,127,127,.15);padding:.2em .4em;border-radius:4px;word-break:break-all}a{color:inherit}</style></head><body>
+<h1>Authorization</h1>
+<p id="msg">Waiting for authorization data...</p>
+<p><code id="code"></code></p>
+<script>
+var p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error");
+document.getElementById("msg").textContent=c?"Authorization received. Copy the full address from the address bar, or the code below, and paste it into your terminal.":(e?"Authorization failed: "+e:"Nothing to show. Start from your terminal.");
+if(c)document.getElementById("code").textContent=c;
+</script>
+</body></html>
